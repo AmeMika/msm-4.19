@@ -140,6 +140,27 @@ config MSM_GCC_8916
 	  Say Y if you want to use devices such as UART, SPI i2c, USB,
 	  SD/eMMC, display, graphics, camera etc.
 
+config MSM_GCC_8953
+	tristate "MSM8953 Global Clock Controller"
+	select QCOM_GDSC
+	depends on COMMON_CLK_QCOM
+	help
+	  Support for the global clock controller on msm8953 devices.
+	  Say Y if you want to use devices such as UART, SPI, USB,
+	  SD/eMMC, display, graphics, and camera.
+
+config QCOM_CLK_APCC_MSM8953
+	bool "MSM8953 APCS clock controller"
+	depends on COMMON_CLK_QCOM && REGULATOR
+	help
+	  Support the shared CPU and CCI clock domain on MSM8953 devices.
+
+config QCOM_MSM8953_DSI_PLL
+	tristate "MSM8953 MDSS DSI PLL clock provider"
+	depends on COMMON_CLK_QCOM && PM
+	help
+	  Support the downstream MDSS DSI PLL clock outputs on MSM8953.
+
 config MSM_GCC_8960
 	tristate "APQ8064/MSM8960 Global Clock Controller"
 	depends on COMMON_CLK_QCOM

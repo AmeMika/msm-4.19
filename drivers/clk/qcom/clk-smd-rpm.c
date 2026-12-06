@@ -676,6 +676,65 @@ static const struct rpm_smd_clk_desc rpm_clk_msm8996 = {
 	.num_clks = ARRAY_SIZE(msm8996_clks),
 };
 
+/* msm8953 */
+DEFINE_CLK_SMD_RPM_BRANCH(msm8953, xo, xo_a, QCOM_SMD_RPM_MISC_CLK, 0,
+			  19200000);
+DEFINE_CLK_SMD_RPM(msm8953, pcnoc_clk, pcnoc_a_clk,
+		   QCOM_SMD_RPM_BUS_CLK, 0);
+DEFINE_CLK_SMD_RPM(msm8953, snoc_clk, snoc_a_clk,
+		   QCOM_SMD_RPM_BUS_CLK, 1);
+DEFINE_CLK_SMD_RPM(msm8953, sysmmnoc_clk, sysmmnoc_a_clk,
+		   QCOM_SMD_RPM_BUS_CLK, 2);
+DEFINE_CLK_SMD_RPM(msm8953, bimc_clk, bimc_a_clk,
+		   QCOM_SMD_RPM_MEM_CLK, 0);
+DEFINE_CLK_SMD_RPM(msm8953, ipa_clk, ipa_a_clk, QCOM_SMD_RPM_IPA_CLK, 0);
+DEFINE_CLK_SMD_RPM_QDSS(msm8953, qdss_clk, qdss_a_clk,
+			QCOM_SMD_RPM_MISC_CLK, 1);
+DEFINE_CLK_SMD_RPM_XO_BUFFER(msm8953, bb_clk1, bb_clk1_a, 1);
+DEFINE_CLK_SMD_RPM_XO_BUFFER(msm8953, bb_clk2, bb_clk2_a, 2);
+DEFINE_CLK_SMD_RPM_XO_BUFFER(msm8953, rf_clk2, rf_clk2_a, 5);
+DEFINE_CLK_SMD_RPM_XO_BUFFER(msm8953, ln_bb_clk, ln_bb_a_clk, 8);
+DEFINE_CLK_SMD_RPM_XO_BUFFER(msm8953, div_clk2, div_clk2_a, 0xc);
+DEFINE_CLK_SMD_RPM_XO_BUFFER_PINCTRL(msm8953, bb_clk1_pin, bb_clk1_a_pin, 1);
+DEFINE_CLK_SMD_RPM_XO_BUFFER_PINCTRL(msm8953, bb_clk2_pin, bb_clk2_a_pin, 2);
+
+static struct clk_hw *msm8953_clks[] = {
+	[RPM_SMD_XO_CLK_SRC] = &msm8953_xo.hw,
+	[RPM_SMD_XO_A_CLK_SRC] = &msm8953_xo_a.hw,
+	[RPM_SMD_PCNOC_CLK] = &msm8953_pcnoc_clk.hw,
+	[RPM_SMD_PCNOC_A_CLK] = &msm8953_pcnoc_a_clk.hw,
+	[RPM_SMD_SNOC_CLK] = &msm8953_snoc_clk.hw,
+	[RPM_SMD_SNOC_A_CLK] = &msm8953_snoc_a_clk.hw,
+	[RPM_SMD_BIMC_CLK] = &msm8953_bimc_clk.hw,
+	[RPM_SMD_BIMC_A_CLK] = &msm8953_bimc_a_clk.hw,
+	[RPM_SMD_IPA_CLK] = &msm8953_ipa_clk.hw,
+	[RPM_SMD_IPA_A_CLK] = &msm8953_ipa_a_clk.hw,
+	[RPM_SMD_QDSS_CLK] = &msm8953_qdss_clk.hw,
+	[RPM_SMD_QDSS_A_CLK] = &msm8953_qdss_a_clk.hw,
+	[RPM_SMD_BB_CLK1] = &msm8953_bb_clk1.hw,
+	[RPM_SMD_BB_CLK1_A] = &msm8953_bb_clk1_a.hw,
+	[RPM_SMD_BB_CLK2] = &msm8953_bb_clk2.hw,
+	[RPM_SMD_BB_CLK2_A] = &msm8953_bb_clk2_a.hw,
+	[RPM_SMD_RF_CLK2] = &msm8953_rf_clk2.hw,
+	[RPM_SMD_RF_CLK2_A] = &msm8953_rf_clk2_a.hw,
+	[RPM_SMD_RF_CLK3] = &msm8953_ln_bb_clk.hw,
+	[RPM_SMD_RF_CLK3_A] = &msm8953_ln_bb_a_clk.hw,
+	[RPM_SMD_DIV_CLK2] = &msm8953_div_clk2.hw,
+	[RPM_SMD_DIV_A_CLK2] = &msm8953_div_clk2_a.hw,
+	[RPM_SMD_BB_CLK1_PIN] = &msm8953_bb_clk1_pin.hw,
+	[RPM_SMD_BB_CLK1_A_PIN] = &msm8953_bb_clk1_a_pin.hw,
+	[RPM_SMD_BB_CLK2_PIN] = &msm8953_bb_clk2_pin.hw,
+	[RPM_SMD_BB_CLK2_A_PIN] = &msm8953_bb_clk2_a_pin.hw,
+	[RPM_SMD_SYSMMNOC_CLK] = &msm8953_sysmmnoc_clk.hw,
+	[RPM_SMD_SYSMMNOC_A_CLK] = &msm8953_sysmmnoc_a_clk.hw,
+};
+
+static const struct rpm_smd_clk_desc rpm_clk_msm8953 = {
+	.clks = msm8953_clks,
+	.num_rpm_clks = RPM_SMD_SYSMMNOC_A_CLK,
+	.num_clks = ARRAY_SIZE(msm8953_clks),
+};
+
 /* bengal */
 DEFINE_CLK_SMD_RPM_BRANCH(bengal, bi_tcxo, bi_tcxo_ao,
 					QCOM_SMD_RPM_MISC_CLK, 0, 19200000);
@@ -1186,6 +1245,7 @@ static const struct of_device_id rpm_smd_clk_match_table[] = {
 	{ .compatible = "qcom,rpmcc-msm8916", .data = &rpm_clk_msm8916 },
 	{ .compatible = "qcom,rpmcc-msm8974", .data = &rpm_clk_msm8974 },
 	{ .compatible = "qcom,rpmcc-msm8996", .data = &rpm_clk_msm8996 },
+	{ .compatible = "qcom,rpmcc-msm8953", .data = &rpm_clk_msm8953 },
 	{ .compatible = "qcom,rpmcc-bengal", .data = &rpm_clk_bengal},
 	{ .compatible = "qcom,rpmcc-scuba", .data = &rpm_clk_scuba},
 	{ .compatible = "qcom,rpmcc-sdm660",  .data = &rpm_clk_sdm660  },

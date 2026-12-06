@@ -14,8 +14,8 @@
 		fpc,spi-max-frequency = <4800000>;
 		/* Only for SPI Clock Handled by Linux */
 		clock-names = "iface_clk", "core_clk";
-		clocks = <&clock_gcc clk_gcc_blsp1_ahb_clk>,
-				<&clock_gcc clk_gcc_blsp1_qup1_spi_apps_clk>;
+		clocks = <&clock_gcc GCC_BLSP1_AHB_CLK>,
+				<&clock_gcc GCC_BLSP1_QUP1_SPI_APPS_CLK>;
 		pinctrl-names = "fpc1020_spi_active",
 						"fpc1020_reset_reset",
 						"fpc1020_reset_active",
