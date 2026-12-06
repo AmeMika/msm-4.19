@@ -48,8 +48,7 @@
 	};
 };
 
-&clock_gcc_gfx {
-	compatible = "qcom,gcc-gfx-sdm632";
+&clock_gcc {
 	qcom,gfxfreq-corner =
 		 <         0   0 >,
 		 < 133330000   1 >,  /* Min SVS   */
